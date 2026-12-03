@@ -8,33 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		20C3A2CBCC8C22364DC5A45C /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = E01956C90A5AC2EE16DD4BEE /* Localizable.strings */; };
-		2322D224CAD2C9B374316354 /* BDIdentityVerification.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = B2BDCD301BA76F096C0CA302 /* BDIdentityVerification.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		34E6DF37F2297B53DDD7766F /* CaptureUX in Frameworks */ = {isa = PBXBuildFile; productRef = 858FF8F145046EB8392A25E9 /* CaptureUX */; };
 		39059064810FD95B6EBEDECF /* BecomeSwiftUIScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41438AA441807F24F31C13E5 /* BecomeSwiftUIScreen.swift */; };
 		3E99F84025D08E5E329E52D8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0E51B412D3F0B134FCD50C71 /* Foundation.framework */; };
-		48DCF3FE11081A0E4B903528 /* FaceLiveness in Frameworks */ = {isa = PBXBuildFile; productRef = E4BDCB0F3894934863CC3537 /* FaceLiveness */; };
-		6CC4916BC2E8F32654AB853E /* Amplify in Frameworks */ = {isa = PBXBuildFile; productRef = 5289715F732DB67D5193DDC1 /* Amplify */; };
-		7686BA67E11C8AB7A589416F /* BDIdentityVerification.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2BDCD301BA76F096C0CA302 /* BDIdentityVerification.xcframework */; };
 		80086D62980041B2F1804072 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 086BA49E93EEDF7006E20E93 /* SceneDelegate.swift */; };
 		C5F4B2C7B9C72D0DC43F0665 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 245D1D33AF51E5D75FAFE4DA /* AppDelegate.swift */; };
-		CB2AB53A5071E64D6C85B392 /* CaptureCore in Frameworks */ = {isa = PBXBuildFile; productRef = F84D768D79C0E1C4D8D1FD33 /* CaptureCore */; };
 		D8ADE9C798C349B64B8E306B /* BecomeSDKBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 166D3ADBD7939BDC13B686F0 /* BecomeSDKBridge.swift */; };
+		D97AA6B10D93431D90CD5035 /* BDIdentityVerification in Frameworks */ = {isa = PBXBuildFile; productRef = 539D6796E3B43EE1C9E19A8F /* BDIdentityVerification */; };
 		DA1D8C5CE042397BAB6279C7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = DF37EECBFA3672AB4C4DED92 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-		4711B6F639C8A99B7E7E54BF /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				2322D224CAD2C9B374316354 /* BDIdentityVerification.xcframework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		086BA49E93EEDF7006E20E93 /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -49,7 +30,6 @@
 		916BC7A67CB3DD72EE683E5C /* es-419 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		93429C2517C19AFC34AA7483 /* es-419 */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = "es-419"; path = "es-419.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		B095CAB00E563D52AC585267 /* es */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
-		B2BDCD301BA76F096C0CA302 /* BDIdentityVerification.xcframework */ = {isa = PBXFileReference; includeInIndex = 1; name = BDIdentityVerification.xcframework; path = ../../BDIdentityVerification.xcframework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,11 +38,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3E99F84025D08E5E329E52D8 /* Foundation.framework in Frameworks */,
-				7686BA67E11C8AB7A589416F /* BDIdentityVerification.xcframework in Frameworks */,
-				6CC4916BC2E8F32654AB853E /* Amplify in Frameworks */,
-				48DCF3FE11081A0E4B903528 /* FaceLiveness in Frameworks */,
-				CB2AB53A5071E64D6C85B392 /* CaptureCore in Frameworks */,
-				34E6DF37F2297B53DDD7766F /* CaptureUX in Frameworks */,
+				D97AA6B10D93431D90CD5035 /* BDIdentityVerification in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,7 +48,6 @@
 		289F60879A551DBBCC09FC55 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				B2BDCD301BA76F096C0CA302 /* BDIdentityVerification.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -136,7 +111,6 @@
 				E6BEC433DD9957E74028672F /* Sources */,
 				C664DD2D85A44363DD3852D1 /* Frameworks */,
 				69BD78B26D7AB59F4AE8E5F6 /* Resources */,
-				4711B6F639C8A99B7E7E54BF /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -144,10 +118,7 @@
 			);
 			name = BecomeSwiftUIDemo;
 			packageProductDependencies = (
-				5289715F732DB67D5193DDC1 /* Amplify */,
-				E4BDCB0F3894934863CC3537 /* FaceLiveness */,
-				F84D768D79C0E1C4D8D1FD33 /* CaptureCore */,
-				858FF8F145046EB8392A25E9 /* CaptureUX */,
+				539D6796E3B43EE1C9E19A8F /* BDIdentityVerification */,
 			);
 			productName = BecomeSwiftUIDemo;
 			productReference = 290740B8B0DE18617FCA8D28 /* BecomeSwiftUIDemo.app */;
@@ -173,10 +144,7 @@
 			mainGroup = 6B112448E5B39FD5E4EA8AFF;
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				EA9958D4581171C7CF6EB195 /* XCRemoteSwiftPackageReference "amplify-swift" */,
-				1801973432FBD1F9087E2290 /* XCRemoteSwiftPackageReference "amplify-ui-swift-liveness" */,
-				A2ADB12F85CEB22F052F58DD /* XCRemoteSwiftPackageReference "capture-core-sp" */,
-				6C1C93BA32C966E38BC91AA7 /* XCRemoteSwiftPackageReference "capture-ux-sp" */,
+				798C5AF8AB5CEEE840A66217 /* XCRemoteSwiftPackageReference "BecomeDigitalSDKAutDirectPro-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7E7C62578031F57C704F28AA /* Products */;
@@ -415,60 +383,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		1801973432FBD1F9087E2290 /* XCRemoteSwiftPackageReference "amplify-ui-swift-liveness" */ = {
+		798C5AF8AB5CEEE840A66217 /* XCRemoteSwiftPackageReference "BecomeDigitalSDKAutDirectPro-iOS" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/aws-amplify/amplify-ui-swift-liveness";
+			repositoryURL = "https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS";
 			requirement = {
 				kind = exactVersion;
-				version = 1.4.4;
-			};
-		};
-		6C1C93BA32C966E38BC91AA7 /* XCRemoteSwiftPackageReference "capture-ux-sp" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/BlinkID/capture-ux-sp";
-			requirement = {
-				kind = exactVersion;
-				version = 1.4.3;
-			};
-		};
-		A2ADB12F85CEB22F052F58DD /* XCRemoteSwiftPackageReference "capture-core-sp" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/BlinkID/capture-core-sp";
-			requirement = {
-				kind = exactVersion;
-				version = 1.4.3;
-			};
-		};
-		EA9958D4581171C7CF6EB195 /* XCRemoteSwiftPackageReference "amplify-swift" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/aws-amplify/amplify-swift";
-			requirement = {
-				kind = exactVersion;
-				version = 2.53.3;
+				version = "3.5.2-rc.2";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		5289715F732DB67D5193DDC1 /* Amplify */ = {
+		539D6796E3B43EE1C9E19A8F /* BDIdentityVerification */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = EA9958D4581171C7CF6EB195 /* XCRemoteSwiftPackageReference "amplify-swift" */;
-			productName = Amplify;
-		};
-		858FF8F145046EB8392A25E9 /* CaptureUX */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 6C1C93BA32C966E38BC91AA7 /* XCRemoteSwiftPackageReference "capture-ux-sp" */;
-			productName = CaptureUX;
-		};
-		E4BDCB0F3894934863CC3537 /* FaceLiveness */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 1801973432FBD1F9087E2290 /* XCRemoteSwiftPackageReference "amplify-ui-swift-liveness" */;
-			productName = FaceLiveness;
-		};
-		F84D768D79C0E1C4D8D1FD33 /* CaptureCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = A2ADB12F85CEB22F052F58DD /* XCRemoteSwiftPackageReference "capture-core-sp" */;
-			productName = CaptureCore;
+			package = 798C5AF8AB5CEEE840A66217 /* XCRemoteSwiftPackageReference "BecomeDigitalSDKAutDirectPro-iOS" */;
+			productName = BDIdentityVerification;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

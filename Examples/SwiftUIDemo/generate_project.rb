@@ -29,33 +29,17 @@ end
   target.resources_build_phase.add_file_reference(group)
 end
 
-frameworks = project.main_group.new_group('Frameworks')
-framework = frameworks.new_file('../../BDIdentityVerification.xcframework')
-target.frameworks_build_phase.add_file_reference(framework)
-embed = target.new_copy_files_build_phase('Embed Frameworks')
-embed.dst_subfolder_spec = '10'
-embed_file = embed.add_file_reference(framework)
-embed_file.settings = { 'ATTRIBUTES' => %w[CodeSignOnCopy RemoveHeadersOnCopy] }
-
-packages = {
-  'https://github.com/aws-amplify/amplify-swift' => ['2.53.3', 'Amplify'],
-  'https://github.com/aws-amplify/amplify-ui-swift-liveness' => ['1.4.4', 'FaceLiveness'],
-  'https://github.com/BlinkID/capture-core-sp' => ['1.4.3', 'CaptureCore'],
-  'https://github.com/BlinkID/capture-ux-sp' => ['1.4.3', 'CaptureUX']
-}
-packages.each do |url, (version, product_name)|
-  reference = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
-  reference.repositoryURL = url
-  reference.requirement = { 'kind' => 'exactVersion', 'version' => version }
-  project.root_object.package_references << reference
-  product = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
-  product.package = reference
-  product.product_name = product_name
-  target.package_product_dependencies << product
-  build_file = project.new(Xcodeproj::Project::Object::PBXBuildFile)
-  build_file.product_ref = product
-  target.frameworks_build_phase.files << build_file
-end
+reference = project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+reference.repositoryURL = 'https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS'
+reference.requirement = { 'kind' => 'exactVersion', 'version' => '3.5.2-rc.2' }
+project.root_object.package_references << reference
+product = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+product.package = reference
+product.product_name = 'BDIdentityVerification'
+target.package_product_dependencies << product
+build_file = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+build_file.product_ref = product
+target.frameworks_build_phase.files << build_file
 
 target.build_configurations.each do |configuration|
   configuration.build_settings.merge!({
