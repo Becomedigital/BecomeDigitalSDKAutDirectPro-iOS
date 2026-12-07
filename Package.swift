@@ -1,8 +1,8 @@
 // swift-tools-version: 6.4
 import PackageDescription
 
-let artifactVersion = "3.5.1"
-let artifactChecksum = "c7a3bafe4a13ce4bc423e31fb0ac2db4ea13f69ae34c62c9501729664047c39f"
+let artifactVersion = "3.5.2-rc.5"
+let artifactChecksum = "de1c54f04b9f520196f787c5af2e214d2d863873cca88ecf44e3e9421ac77e7c"
 let artifactURL = "https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS/releases/download/\(artifactVersion)/BDIdentityVerification-\(artifactVersion).xcframework.zip"
 
 let package = Package(

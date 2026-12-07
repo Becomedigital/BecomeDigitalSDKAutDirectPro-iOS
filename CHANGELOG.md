@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 3.5.2-rc.5 — 2026-12-07
+
+### Cambios
+
+- La guía animada previa a la captura pesa menos y mantiene su tamaño y movimiento.
+
 ## 3.5.1 — 2026-11-09
 
 ### Novedades
