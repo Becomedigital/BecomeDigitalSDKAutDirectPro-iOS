@@ -1,6 +1,6 @@
 {
-  "version": "3.5.2-rc.5",
-  "date": "2026-12-07",
+  "version": "3.5.2-rc.6",
+  "date": "2026-12-10",
   "candidate": "",
   "functional_validation": false,
   "inputs": {
@@ -10,5 +10,5 @@
   "payload_sha256": [
     "de1c54f04b9f520196f787c5af2e214d2d863873cca88ecf44e3e9421ac77e7c"
   ],
-  "notes_sha256": "d0a8d52b8209c87cd78ae10ffa03d56116cf59b26801de2d036900210ff9ddb2"
+  "notes_sha256": "b3d919edb7407e6eb72feab1ac0d629403b2a3971fa1e2d8b4861e68d243f612"
 }

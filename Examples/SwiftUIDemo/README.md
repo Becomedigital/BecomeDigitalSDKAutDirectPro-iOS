@@ -8,7 +8,7 @@ Este ejemplo conserva la firma compatible que recibe `clienId` y `clientSecret`,
 
 ## Usar la versión oficial
 
-El proyecto conserva una referencia al archivo local incluido en esta distribución. Para probar la integración publicada, aplica la [migración a SPM](../../MIGRACION.md), usa **Exact Version** con el número exacto de la [última versión estable](https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS/releases/latest) y agrega el producto `BDIdentityVerification`. SPM resuelve las demás dependencias.
+El proyecto usa la versión publicada `3.5.2-rc.2` mediante Swift Package Manager y enlaza el producto `BDIdentityVerification`. Para probar otra [versión publicada](https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS/releases), selecciona **Exact Version** en Xcode.
 
 ## Preparar la aplicación local
 
@@ -24,7 +24,7 @@ El proyecto conserva una referencia al archivo local incluido en esta distribuci
    El generador requiere la gema de Ruby `xcodeproj`. Agrega los dos archivos privados a los recursos de la aplicación solo cuando existen. Vuelve a generar el proyecto después de agregar o quitar cualquiera de ellos.
 5. Abre `BecomeSwiftUIDemo.xcodeproj`, selecciona tu equipo de firma y compila para un iPhone físico. Ingresa un identificador de usuario y toca **Iniciar verificación**.
 
-La aplicación utiliza directamente `BDIdentityVerification.xcframework` de este repositorio; el ejemplo no contiene una segunda copia. Al migrar a SPM, sigue la [guía de instalación](../../INSTALACION.md) y conserva una sola integración de Become. Si modificas el proyecto generado, revisa los recursos incluidos antes de compartirlo. No agregues a Git `Secrets.plist`, la licencia ni una aplicación compilada.
+Swift Package Manager resuelve el producto y las dependencias declaradas por la SDK. Consulta la [guía de instalación](../../INSTALACION.md). Si modificas el proyecto generado, revisa los recursos incluidos antes de compartirlo. Mantén `Secrets.plist`, la licencia y la aplicación compilada fuera de Git.
 
 `BDIVConfig.debugLogsEnabled` está activado para generar mensajes de diagnóstico. Los registros de una prueba pueden contener información personal. La [guía de localización](../../LOCALIZACION.md) distingue los textos entregados por el contrato de los textos nativos que puede traducir la aplicación. Consulta también la [guía de registros](../../LOGGING.md).
 
