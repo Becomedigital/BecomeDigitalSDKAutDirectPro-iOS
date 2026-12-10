@@ -1,5 +1,5 @@
 {
-  "originHash" : "5eabcf89d5d5b169511f8c27c58c18b6c5dfb857d6c727e713ca247d22de5dad",
+  "originHash" : "be16fc9ee8848a7c0fb9172b1da13ceef201b1fc7cbbc63e9f2c3a4e3188558b",
   "pins" : [
     {
       "identity" : "amplify-swift",
@@ -53,6 +53,15 @@
       "state" : {
         "revision" : "61d0ab5b429599f22c44b71b0737f030dc82f76b",
         "version" : "1.6.7"
+      }
+    },
+    {
+      "identity" : "becomedigitalsdkautdirectpro-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Becomedigital/BecomeDigitalSDKAutDirectPro-iOS",
+      "state" : {
+        "revision" : "13d11cb9cd757bc1353be72b88b9645136be500d",
+        "version" : "3.5.2-rc.2"
       }
     },
     {

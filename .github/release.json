@@ -1,14 +1,14 @@
 {
-  "version": "3.5.1",
-  "date": "2026-11-09",
-  "candidate": "3.5.1-rc.1",
-  "functional_validation": true,
+  "version": "3.5.2-rc.6",
+  "date": "2026-12-10",
+  "candidate": "",
+  "functional_validation": false,
   "inputs": {
-    "BDIdentityVerification.xcframework": "ba70185c6609ce3a117305e84a56ca194f19dad801f57fbec0704fa5b468a064",
-    "integration_sha256": "460e5549023ddb4d92373d06f9a90cadab5e6113d52c96c6ce24e1d567c45ffe"
+    "BDIdentityVerification.xcframework": "064065afcfc8e5ca965b2360c3b224f19ee6f7bbb89d64d4df0fd55220480de9",
+    "integration_sha256": "8fbdac3c948cf603c53f2c4ded89dc9e5459d66c0794a287b58207efd2bf8c32"
   },
   "payload_sha256": [
-    "c7a3bafe4a13ce4bc423e31fb0ac2db4ea13f69ae34c62c9501729664047c39f"
+    "de1c54f04b9f520196f787c5af2e214d2d863873cca88ecf44e3e9421ac77e7c"
   ],
-  "notes_sha256": "f508d1577743384b43dd81f7f3144847e56644450ed31ce4432f5801b5e7df20"
+  "notes_sha256": "b3d919edb7407e6eb72feab1ac0d629403b2a3971fa1e2d8b4861e68d243f612"
 }

@@ -46,6 +46,11 @@ extension UIKit::UIImage {
 public protocol BDIVDelegate : AnyObject, Swift::Sendable {
   func BDIVResponseSuccess(bdivResult: BDIdentityVerification::BDIdentityVerificationResponse)
   func BDIVResponseError(error: Swift::String)
+  func BDIVResponseError(error: BDIdentityVerification::BDIdentityVerificationResponse)
+}
+extension BDIdentityVerification::BDIVDelegate {
+  public func BDIVResponseError(error: Swift::String)
+  public func BDIVResponseError(error: BDIdentityVerification::BDIdentityVerificationResponse)
 }
 @_hasMissingDesignatedInitializers final public class Logger {
   public static let shared: BDIdentityVerification::Logger
@@ -95,6 +100,14 @@ extension BDIdentityVerification::Countries {
   @_Concurrency::MainActor @preconcurrency final public func setup(contentView: UIKit::UIView)
   @objc deinit
 }
+public struct BDIVError : Swift::Codable, Swift::Error, Swift::Equatable {
+  public let code: Swift::String
+  public let serviceCode: Swift::String?
+  public let httpStatus: Swift::Int?
+  public static func == (a: BDIdentityVerification::BDIVError, b: BDIdentityVerification::BDIVError) -> Swift::Bool
+  public func encode(to encoder: any Swift::Encoder) throws
+  public init(from decoder: any Swift::Decoder) throws
+}
 public struct BDIVOnboardingResult : Swift::Codable {
   public let code: Swift::Int?
   public let message: Swift::String?
@@ -132,6 +145,12 @@ public struct BDIdentityVerificationResponse {
   public var onboarding: BDIdentityVerification::BDIVOnboardingResult?
   public var authentication: BDIdentityVerification::BDIVAuthenticationResult?
   public var verification: BDIdentityVerification::BDIVVerificationResult?
+  public var error: BDIdentityVerification::BDIVError? {
+    get
+  }
+  public var errorCode: Swift::String? {
+    get
+  }
   public init()
   public func toJson() -> Swift::String?
 }
