@@ -60,7 +60,9 @@ class SinRedireccion(urllib.request.HTTPRedirectHandler):
 
 def solicitud(url, token, datos=None):
     # Nunca reenviar las credenciales a otra URL ni registrar el cuerpo de la respuesta.
-    headers = {"Accept": "application/json", "Authorization": "Bearer " + token}
+    headers = {"Accept": "application/json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
     cuerpo = None
     if datos is not None:
         headers["Content-Type"] = "application/json"
@@ -73,6 +75,9 @@ def solicitud(url, token, datos=None):
         respuesta = error
     with respuesta:
         estado = respuesta.status
+        if cuerpo and estado >= 400:
+            tipo = respuesta.headers.get_content_type()
+            print("Formato de respuesta de DEV:", tipo if tipo in ("application/json", "text/html") else "otro")
         try:
             contenido = json.loads(respuesta.read(65536))
         except (ValueError, UnicodeError):
@@ -98,8 +103,20 @@ def ejecutar(enviar):
     exigir(not enviar or os.environ["GITHUB_REF"] == "refs/heads/main", "El envío requiere main.")
     datos = evento(os.environ["RELEASE_VERSION"], os.environ["GITHUB_RUN_ID"], os.environ["GITHUB_RUN_ATTEMPT"])
     print(f"Versión publicada {datos['version']} · ID {datos['github_release_id']} · commit {datos['source_commit']}")
+    if not enviar:
+        estado, respuesta = solicitud(destino, None, {})
+        print(f"Control de acceso sin credenciales · HTTP {estado}")
+        exigir(estado == 401 and respuesta.get("msg") == "GitHub OIDC identity required",
+               "El control de acceso de DEV no devolvió la respuesta esperada. Revisar el acceso del ejecutor.")
     estado, respuesta = solicitud(destino, identidad(destino), datos if enviar else {})
     print(f"Respuesta de DEV · HTTP {estado}")
+    if estado == 403:
+        causas = {
+            "Publisher is not authorized for this distribution": "Revisar la distribución y el flujo autorizado.",
+            "Publisher workflow context is not authorized": "Revisar el contexto de ejecución autorizado.",
+            "Protected publication environment required": "Revisar el entorno de publicación.",
+        }
+        raise SystemExit(causas.get(str(respuesta.get("msg")), "DEV denegó el acceso sin identificar al publicador."))
     if not enviar:
         exigir(estado == 422 and any(error.get("loc") == ["body", "schema_version"]
                                      for error in respuesta.get("detail", []) if isinstance(error, dict)),

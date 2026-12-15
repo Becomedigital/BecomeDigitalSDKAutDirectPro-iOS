@@ -42,11 +42,13 @@ class AvisoDevTests(unittest.TestCase):
     def test_comprobacion_envia_solo_un_cuerpo_vacio(self):
         os.environ["GITHUB_REF"] = "refs/heads/prueba"
         self.http.side_effect = [
+            (401, {"msg": "GitHub OIDC identity required"}),
             (200, {"value": "identidad"}), (422, {"detail": [{"loc": ["body", "schema_version"]}]}),
         ]
         aviso.ejecutar(False)
-        self.assertEqual(self.http.call_count, 2)
-        self.assertEqual(self.http.call_args_list[0].args, (
+        self.assertEqual(self.http.call_count, 3)
+        self.assertEqual(self.http.call_args_list[0].args, (self.url, None, {}))
+        self.assertEqual(self.http.call_args_list[1].args, (
             "https://example.test/?id=1&audience=https%3A%2F%2Fdev.example.test%2Favisos", "solicitud",
         ))
         self.http.assert_called_with(self.url, "identidad", {})
@@ -101,6 +103,15 @@ class AvisoDevTests(unittest.TestCase):
         self.assertNotIn("en cola", self.salida.getvalue())
 
     def test_un_error_de_validacion_distinto_no_confirma_la_prueba(self):
-        self.http.side_effect = [(200, {"value": "identidad"}), (422, {"detail": []})]
+        self.http.side_effect = [
+            (401, {"msg": "GitHub OIDC identity required"}),
+            (200, {"value": "identidad"}), (422, {"detail": []}),
+        ]
         with self.assertRaises(SystemExit):
             aviso.ejecutar(False)
+
+    def test_si_no_se_reconoce_el_servicio_no_se_pide_el_token(self):
+        self.http.return_value = (403, {})
+        with self.assertRaises(SystemExit):
+            aviso.ejecutar(False)
+        self.http.assert_called_once_with(self.url, None, {})
