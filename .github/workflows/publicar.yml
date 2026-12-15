@@ -1,4 +1,5 @@
 name: Publicar RC o versión final
+run-name: ${{ inputs.operacion || 'publicar' }} · ${{ inputs.version || github.ref_name }}
 
 on:
   push:
@@ -13,19 +14,29 @@ on:
         description: Rama con la versión candidata preparada, con base en main
         required: false
         type: string
+      operacion:
+        description: Las opciones de aviso solo usan versiones finales ya publicadas
+        type: choice
+        default: publicar
+        options:
+          - publicar
+          - validar-aviso-dev
+          - enviar-aviso-dev
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: publicar-distribucion
+  group: ${{ endsWith(inputs.operacion, '-aviso-dev') && inputs.operacion || 'publicar-distribucion' }}
   cancel-in-progress: false
 
 jobs:
   resolver:
     name: Seleccionar el commit de entrega
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
+    if: >-
+      (github.event_name == 'push' || inputs.operacion == 'publicar') &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/'))
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -140,3 +151,46 @@ jobs:
           path: ${{ runner.temp }}/become-release/central-deployment.json
           if-no-files-found: ignore
           retention-days: 30
+
+  validar-aviso:
+    name: Verificar la versión y el acceso a DEV sin enviar correos
+    if: github.event_name == 'workflow_dispatch' && inputs.operacion == 'validar-aviso-dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/notifications
+      - name: Probar la identidad con un cuerpo que no puede crear avisos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          DEV_URL: ${{ secrets.PRODUCT_NOTIFICATIONS_DEV_URL }}
+        run: python3 .github/notifications/aviso_dev.py
+
+  enviar-aviso:
+    name: Solicitar el aviso en DEV de una versión ya publicada
+    if: github.event_name == 'workflow_dispatch' && inputs.operacion == 'enviar-aviso-dev' && github.ref == 'refs/heads/main'
+    environment: sdk-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/notifications
+      - name: Solicitar el aviso y verificar el acuse de recibo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          CANDIDATE_BRANCH: ${{ inputs.candidate_branch }}
+          DEV_URL: ${{ secrets.PRODUCT_NOTIFICATIONS_DEV_URL }}
+        run: python3 .github/notifications/aviso_dev.py --enviar
