@@ -1,10 +1,12 @@
 import contextlib
+from email.message import Message
 import hashlib
 import importlib.util
 import io
 import os
 from pathlib import Path
 import unittest
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 
@@ -115,3 +117,22 @@ class AvisoDevTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             aviso.ejecutar(False)
         self.http.assert_called_once_with(self.url, None, {})
+
+
+class TransporteTests(unittest.TestCase):
+    def test_control_sin_credenciales_identificable_y_sin_registrar_html(self):
+        cabeceras = Message()
+        cabeceras["Content-Type"] = "text/html"
+        cabeceras["cf-ray"] = "privado"
+        error = HTTPError("https://example.test", 403, "Forbidden", cabeceras, io.BytesIO(b"<p>privado</p>"))
+        with patch.dict(os.environ, GITHUB_RUN_ID="25", GITHUB_RUN_ATTEMPT="2"), \
+                patch.object(aviso.urllib.request, "build_opener") as abrir, \
+                contextlib.redirect_stdout(io.StringIO()) as salida:
+            abrir.return_value.open.side_effect = error
+            self.assertEqual(aviso.solicitud(error.url, None, {}), (403, {}))
+            peticion = abrir.return_value.open.call_args.args[0]
+            self.assertEqual(peticion.get_header("X-request-id"), "gh-25-2")
+            self.assertFalse(peticion.has_header("Authorization"))
+            self.assertEqual(peticion.data, b"{}")
+            self.assertNotIn("privado", salida.getvalue())
+            self.assertIsInstance(abrir.call_args.args[0], aviso.SinRedireccion)

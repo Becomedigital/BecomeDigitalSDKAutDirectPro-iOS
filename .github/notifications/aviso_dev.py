@@ -66,6 +66,8 @@ def solicitud(url, token, datos=None):
     cuerpo = None
     if datos is not None:
         headers["Content-Type"] = "application/json"
+        headers["User-Agent"] = "BecomeDigital-ReleaseNotifications/1.0 (GitHub Actions)"
+        headers["X-Request-ID"] = f"gh-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
         cuerpo = json.dumps(datos).encode()
     peticion = urllib.request.Request(url, data=cuerpo, headers=headers)
     cliente = urllib.request.build_opener(SinRedireccion())
@@ -78,6 +80,9 @@ def solicitud(url, token, datos=None):
         if cuerpo and estado >= 400:
             tipo = respuesta.headers.get_content_type()
             print("Formato de respuesta de DEV:", tipo if tipo in ("application/json", "text/html") else "otro")
+            for nombre in ("cf-ray", "x-amz-cf-id", "x-amzn-requestid"):
+                if nombre in respuesta.headers:
+                    print("Cabecera de seguimiento disponible en el servicio:", nombre)
         try:
             contenido = json.loads(respuesta.read(65536))
         except (ValueError, UnicodeError):
